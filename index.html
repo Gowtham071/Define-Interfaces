@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KavachLens — AI Scam & Phishing Detector</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">BUILDFEST 2026 • CYBERSECURITY AI</div>
+      <h1>🛡️ KavachLens</h1>
+      <p>Detect fake internships, phishing links, and WhatsApp/Telegram scams in seconds.</p>
+    </header>
+
+    <main class="card">
+      <div class="tabs">
+        <button class="tab active" data-type="text" onclick="switchTab('text')">📩 Message / Offer Letter</button>
+        <button class="tab" data-type="url" onclick="switchTab('url')">🔗 Website / Payment Link</button>
+      </div>
+
+      <textarea id="scanInput" rows="5" placeholder="Paste suspicious WhatsApp message, email, or job offer text here..."></textarea>
+
+      <div class="sample-bar">
+        <span>Quick Demo Samples:</span>
+        <button type="button" class="sample-btn" onclick="loadSample('internship')">Fake Internship</button>
+        <button type="button" class="sample-btn" onclick="loadSample('phishing')">Phishing URL</button>
+        <button type="button" class="sample-btn" onclick="loadSample('safe')">Legit Message</button>
+      </div>
+
+      <button id="scanBtn" class="primary-btn" onclick="runScan()">Analyze Threat</button>
+    </main>
+
+    <section id="resultCard" class="card result hidden">
+      <div class="score-header">
+        <div>
+          <span id="scamCategory" class="category-pill">Category</span>
+          <h2 id="verdictText">Verdict</h2>
+        </div>
+        <div class="score-circle">
+          <span id="riskScore">0</span>
+          <small>/ 100 Risk</small>
+        </div>
+      </div>
+
+      <div class="progress-bar">
+        <div id="riskFill" class="progress-fill"></div>
+      </div>
+
+      <h3>🚩 Detected Red Flags & Signals</h3>
+      <ul id="redFlagsList"></ul>
+
+      <div class="action-box">
+        <strong>🛡️ Recommended Action:</strong>
+        <p id="recommendedAction"></p>
+        <small>India Cyber Crime Helpline: Call <strong>1930</strong> or report at <strong>cybercrime.gov.in</strong></small>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+google-genai
+python-whois
+requests
+pydantic
+python-dotenv
